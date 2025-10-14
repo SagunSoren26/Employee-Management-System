@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Keep only what you need */
+* {
+  box-sizing: border-box;
+  font-family: gilroy, Arial, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background-color: #111;
+  color: #fff;
+}
+#tasklist::-webkit-scrollbar{
+  display: none;
+}
+#alltask::-webkit-scrollbar{
+  display: none;
+}
