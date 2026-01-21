@@ -1,17 +1,25 @@
-import React from 'react'
+import React from "react"
 
-const Header = ({data}) => {
-  console.log("header data",data);
-  const logOut=()=>{
-    localStorage.setItem('loggedInUser','');
-    window.location.reload()
+const Header = ({ data, changeUser }) => {
+  const logout = () => {
+    localStorage.removeItem("loggedInUser")
+    changeUser(null)
   }
-  
+
   return (
-    <div className='flex items-center justify-between'>
-        <h1 className='text-2xl'>Hello <br /> <span className='text-3xl font-semibold'>{data.firstName} 👋</span></h1>
-        <button onClick={logOut}className='bg-red-600 text-white px-5 py-2 rounded-sm text-lg  font-medium'>Log Out</button>
-    </div>
+    <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <h1 className="text-2xl">
+        Hello 👋 <br />
+        <span className="text-3xl font-semibold">{data.firstName}</span>
+      </h1>
+
+      <button
+        onClick={logout}
+        className="bg-red-600 hover:bg-red-700 px-6 py-2 rounded text-white"
+      >
+        Logout
+      </button>
+    </header>
   )
 }
 

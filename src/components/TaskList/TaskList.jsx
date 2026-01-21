@@ -1,32 +1,24 @@
-import React from 'react'
-import NewTask from './NewTask'
-import CompleteTask from './CompleteTask'
-import AcceptTask from './AcceptTask'
-import FailedTask from './FailedTask'
+import React from "react"
+import NewTask from "./NewTask"
+import AcceptTask from "./AcceptTask"
+import CompleteTask from "./CompleteTask"
+import FailedTask from "./FailedTask"
 
-const TaskList = ({data}) => {
-  console.log(data);
-  
+const TaskList = ({ data }) => {
+  if (!data?.tasks?.length) {
+    return <p className="text-gray-400 mt-6">No tasks assigned</p>
+  }
+
   return (
-    <div id='tasklist' className='h-[55%] overflow-x-auto w-full py-5  mt-10 flex items-center justify-start gap-5 flex-nowrap'>
-       {
-        data.tasks.map((e)=>{
-          if(e.active){
-            return <AcceptTask data={e}/>
-          }
-          if(e.newTask){
-            return <NewTask data={e}/>
-          }
-          if(e.completed){
-            return <CompleteTask data={e}/>
-          }
-          if(e.failed){
-            return <FailedTask data={e}/>
-          }
-        })
-       }
-       
-        
+    <div className="flex gap-5 overflow-x-auto mt-8 pb-4">
+     {data.tasks.map(task => {
+  if (task.newTask) return <NewTask key={task.id} data={task} />
+  if (task.active) return <AcceptTask key={task.id} data={task} />
+  if (task.completed) return <CompleteTask key={task.id} data={task} />
+  if (task.failed) return <FailedTask key={task.id} data={task} />
+  return null
+})}
+
     </div>
   )
 }

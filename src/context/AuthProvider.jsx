@@ -1,27 +1,39 @@
 import React, { createContext, useState, useEffect } from "react";
 import { getLocalStorage, setLocalStorage } from "../utils/localStorage";
 
-export const AuthContext = createContext({ employees: [], admin: [] });
+export const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
-  //localStorage.clear();
-  const [userData, setUserData] = useState({ employees: [], admin: [] });
-  
+  const [userData, setUserData] = useState({
+    employees: [],
+    admin: [],
+  });
+
   useEffect(() => {
+  let data = getLocalStorage()
+
+ 
+  if (
+    !localStorage.getItem("employees") ||
+    !localStorage.getItem("admin")
+  ) {
     setLocalStorage()
-    const data = getLocalStorage();
-    
-    if (data && data.employees && data.admin) {
-      setUserData({ employees: data.employees, admin: data.admin });
-    }
-  }, []);
-   
-   
+    data = getLocalStorage()
+  }
+
+  setUserData({
+    employees: Array.isArray(data.employees) ? data.employees : [],
+    admin: Array.isArray(data.admin) ? data.admin : []
+  })
+}, [])
+
+
   return (
-    <AuthContext.Provider value={userData}>
+    <AuthContext.Provider value={{ userData, setUserData }}>
       {children}
     </AuthContext.Provider>
   );
 };
 
 export default AuthProvider;
+

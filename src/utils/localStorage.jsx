@@ -1,273 +1,164 @@
+
+
 const employees = [
   {
-    "id": 1,
-    "firstName": "Rohan",
-    "lastName": "Sharma",
-    "email": "employee1@example.com",
-    "password": "123",
-    "tasks": [
+    id: 1,
+    firstName: "Rohan",
+    lastName: "Sharma",
+    email: "employee1@example.com",
+    password: "123",
+    tasks: [
       {
-        "active": true,
-        "newTask": true,
-        "completed": false,
-        "failed": false,
-        "title": "Update website banner",
-        "description": "Change the homepage banner image and update the tagline.",
-        "category": "Design",
-        "taskDate": "2025-09-20"
-      },
-      {
-        "active": true,
-        "newTask": false,
-        "completed": true,
-        "failed": false,
-        "title": "Fix login bug",
-        "description": "Resolve issue where users cannot log in with correct credentials.",
-        "category": "Development",
-        "taskDate": "2025-09-15"
-      },
-      {
-        "active": false,
-        "newTask": false,
-        "completed": false,
-        "failed": true,
-        "title": "Test payment gateway",
-        "description": "Verify payment flow and ensure gateway returns correct statuses.",
-        "category": "Testing",
-        "taskDate": "2025-09-10"
+        id: 101,
+        title: "Update website banner",
+        description: "Change the homepage banner image",
+        category: "Design",
+        taskDate: "2025-09-20",
+        newTask: true,
+        active: false,
+        completed: false,
+        failed: false
       }
-    ],
-    "taskCount": {
-      "active": 2,
-      "newTask": 1,
-      "completed": 1,
-      "failed": 1
-    }
+    ]
   },
   {
-    "id": 2,
-    "firstName": "Ananya",
-    "lastName": "Iyer",
-    "email": "employee2@example.com",
-    "password": "123",
-    "tasks": [
+    id: 2,
+    firstName: "Ananya",
+    lastName: "Iyer",
+    email: "employee2@example.com",
+    password: "123",
+    tasks: [
       {
-        "active": true,
-        "newTask": true,
-        "completed": false,
-        "failed": false,
-        "title": "Write blog post",
-        "description": "Create a blog post about new features in our app.",
-        "category": "Content",
-        "taskDate": "2025-09-18"
+        id: 102,
+        title: "Write blog post",
+        description: "Write an article about product launch",
+        category: "Content",
+        taskDate: "2025-09-18",
+        newTask: false,
+        active: true,
+        completed: false,
+        failed: false
       },
       {
-        "active": true,
-        "newTask": false,
-        "completed": true,
-        "failed": false,
-        "title": "Update database schema",
-        "description": "Add new columns for analytics data.",
-        "category": "Database",
-        "taskDate": "2025-09-14"
-      },
-      {
-        "active": false,
-        "newTask": false,
-        "completed": false,
-        "failed": true,
-        "title": "Optimize image loading",
-        "description": "Reduce image sizes without losing quality.",
-        "category": "Performance",
-        "taskDate": "2025-09-09"
-      },
-      {
-        "active": true,
-        "newTask": true,
-        "completed": false,
-        "failed": false,
-        "title": "Client feedback meeting",
-        "description": "Attend the meeting and document client's feedback.",
-        "category": "Meeting",
-        "taskDate": "2025-09-21"
+        id: 103,
+        title: "Update documentation",
+        description: "Revise onboarding documentation",
+        category: "Documentation",
+        taskDate: "2025-09-10",
+        newTask: false,
+        active: false,
+        completed: true,
+        failed: false
       }
-    ],
-    "taskCount": {
-      "active": 3,
-      "newTask": 2,
-      "completed": 1,
-      "failed": 1
-    }
+    ]
   },
   {
-    "id": 3,
-    "firstName": "Arjun",
-    "lastName": "Mehta",
-    "email": "employee3@example.com",
-    "password": "123",
-    "tasks": [
+    id: 3,
+    firstName: "Arjun",
+    lastName: "Mehta",
+    email: "employee3@example.com",
+    password: "123",
+    tasks: [
       {
-        "active": true,
-        "newTask": true,
-        "completed": false,
-        "failed": false,
-        "title": "Design new icon set",
-        "description": "Create a set of icons for the mobile app.",
-        "category": "Design",
-        "taskDate": "2025-09-19"
+        id: 104,
+        title: "Fix login bug",
+        description: "Resolve login issue on mobile devices",
+        category: "Development",
+        taskDate: "2025-09-14",
+        newTask: false,
+        active: false,
+        completed: true,
+        failed: false
       },
       {
-        "active": true,
-        "newTask": false,
-        "completed": true,
-        "failed": false,
-        "title": "Update user guide",
-        "description": "Revise the user guide for version 2.0 of the app.",
-        "category": "Documentation",
-        "taskDate": "2025-09-13"
-      },
-      {
-        "active": true,
-        "newTask": false,
-        "completed": false,
-        "failed": false,
-        "title": "API testing",
-        "description": "Test the new endpoints for bugs and performance.",
-        "category": "Testing",
-        "taskDate": "2025-09-16"
+        id: 105,
+        title: "API testing",
+        description: "Test new REST APIs",
+        category: "Testing",
+        taskDate: "2025-09-16",
+        newTask: false,
+        active: true,
+        completed: false,
+        failed: false
       }
-    ],
-    "taskCount": {
-      "active": 3,
-      "newTask": 1,
-      "completed": 1,
-      "failed": 0
-    }
+    ]
   },
   {
-    "id": 4,
-    "firstName": "Priya",
-    "lastName": "Nair",
-    "email": "employee4@example.com",
-    "password": "123",
-    "tasks": [
+    id: 4,
+    firstName: "Priya",
+    lastName: "Nair",
+    email: "employee4@example.com",
+    password: "123",
+    tasks: [
       {
-        "active": true,
-        "newTask": true,
-        "completed": false,
-        "failed": false,
-        "title": "Setup analytics dashboard",
-        "description": "Install and configure analytics tools for data tracking.",
-        "category": "Analytics",
-        "taskDate": "2025-09-17"
-      },
-      {
-        "active": true,
-        "newTask": false,
-        "completed": true,
-        "failed": false,
-        "title": "Fix CSS issues",
-        "description": "Resolve layout problems in mobile view.",
-        "category": "Development",
-        "taskDate": "2025-09-12"
-      },
-      {
-        "active": false,
-        "newTask": false,
-        "completed": false,
-        "failed": true,
-        "title": "Database backup",
-        "description": "Ensure backups are running nightly without errors.",
-        "category": "Maintenance",
-        "taskDate": "2025-09-08"
+        id: 106,
+        title: "Fix UI responsiveness",
+        description: "Resolve layout issues on mobile",
+        category: "Frontend",
+        taskDate: "2025-09-12",
+        newTask: false,
+        active: false,
+        completed: false,
+        failed: true
       }
-    ],
-    "taskCount": {
-      "active": 2,
-      "newTask": 1,
-      "completed": 1,
-      "failed": 1
-    }
+    ]
   },
   {
-    "id": 5,
-    "firstName": "Vikram",
-    "lastName": "Reddy",
-    "email": "employee5@example.com",
-    "password": "123",
-    "tasks": [
+    id: 5,
+    firstName: "Vikram",
+    lastName: "Reddy",
+    email: "employee5@example.com",
+    password: "123",
+    tasks: [
       {
-        "active": true,
-        "newTask": true,
-        "completed": false,
-        "failed": false,
-        "title": "Prepare monthly report",
-        "description": "Compile statistics for monthly performance review.",
-        "category": "Reporting",
-        "taskDate": "2025-09-22"
+        id: 107,
+        title: "Prepare monthly report",
+        description: "Compile performance metrics",
+        category: "Reporting",
+        taskDate: "2025-09-22",
+        newTask: true,
+        active: false,
+        completed: false,
+        failed: false
       },
       {
-        "active": true,
-        "newTask": false,
-        "completed": true,
-        "failed": false,
-        "title": "Code review",
-        "description": "Review pull requests and provide feedback.",
-        "category": "Development",
-        "taskDate": "2025-09-14"
-      },
-      {
-        "active": true,
-        "newTask": false,
-        "completed": false,
-        "failed": false,
-        "title": "Customer support",
-        "description": "Resolve support tickets for premium customers.",
-        "category": "Support",
-        "taskDate": "2025-09-19"
-      },
-      {
-        "active": false,
-        "newTask": false,
-        "completed": false,
-        "failed": true,
-        "title": "Server maintenance",
-        "description": "Check server logs and fix downtime issues.",
-        "category": "Maintenance",
-        "taskDate": "2025-09-11"
+        id: 108,
+        title: "Server maintenance",
+        description: "Check logs and resolve downtime",
+        category: "DevOps",
+        taskDate: "2025-09-11",
+        newTask: false,
+        active: false,
+        completed: false,
+        failed: true
       }
-    ],
-    "taskCount": {
-      "active": 3,
-      "newTask": 1,
-      "completed": 1,
-      "failed": 1
-    }
+    ]
   }
-];
-
+]
 
 
 const admin = [
   {
-    "id": 1,
-    "firstName": "Kiran",
-    "lastName": "Patel",
-    "email": "admin@example.com",
-    "password": "123"
+    id: 1,
+    firstName: "Kiran",
+    lastName: "Patel",
+    email: "admin@example.com",
+    password: "123"
   }
-];
+]
 
+export const setLocalStorage = () => {
+  if (!localStorage.getItem("employees")) {
+    localStorage.setItem("employees", JSON.stringify(employees))
+  }
+  if (!localStorage.getItem("admin")) {
+    localStorage.setItem("admin", JSON.stringify(admin))
+  }
+}
 
-
-
-export const  setLocalStorage=()=>{
-    localStorage.setItem('employees',JSON.stringify(employees))
-    localStorage.setItem('admin',JSON.stringify(admin))
-}    
-export const  getLocalStorage=()=>{
-    const employees=JSON.parse(localStorage.getItem('employees'))
-    const admin=JSON.parse(localStorage.getItem('admin'))
-    
-    return {employees,admin}
+export const getLocalStorage = () => {
+  return {
+    employees: JSON.parse(localStorage.getItem("employees")) || [],
+    admin: JSON.parse(localStorage.getItem("admin")) || []
+  }
 }

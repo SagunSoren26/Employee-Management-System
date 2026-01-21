@@ -1,37 +1,119 @@
-import React from 'react'
+import React, { useState, useContext } from "react"
+import { AuthContext } from "../../context/AuthProvider"
 
 const CreateTask = () => {
+  const { userData, setUserData } = useContext(AuthContext)
+
+  const [taskTitle, setTitle] = useState("")
+  const [taskDate, setDate] = useState("")
+  const [assignTo, setAssign] = useState("")
+  const [category, setCategory] = useState("")
+  const [description, setDescription] = useState("")
+
+  const submitHandler = (e) => {
+    e.preventDefault()
+
+    if (!assignTo) {
+      alert("Please select an employee")
+      return
+    }
+
+    const newTask = {
+      id: Date.now(),
+      title: taskTitle,
+      taskDate,
+      category,
+      description,
+      newTask: true,
+      active: false,
+      completed: false,
+      failed: false
+    }
+
+    const updatedEmployees = userData.employees.map(emp =>
+      emp.firstName === assignTo
+        ? { ...emp, tasks: [...emp.tasks, newTask] }
+        : emp
+    )
+
+    setUserData({ ...userData, employees: updatedEmployees })
+    localStorage.setItem(
+  "employees",
+  JSON.stringify(updatedEmployees)
+)
+
+
+    setTitle("")
+    setDate("")
+    setAssign("")
+    setCategory("")
+    setDescription("")
+  }
+
   return (
-     <div className='p-5 bg-[#1C1C1C] mt-7 rounded'>
-            <form  className='flex flex-wrap items-start w-full justify-between'>
-                <div className='w-1/2'>
-                    <div>
-                        <h3 className='text-sm text-gray-300 mb-0.5'>Task Title</h3>
-                        <input className='mb-2 text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border-[1px] border-gray-400' type="text" placeholder='Make a ui design' />
-                    </div>
-                    <div>
-                        <h3 className='text-sm text-gray-300 mb-0.5'>Date</h3>
-                        <input className='mb-2 text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border-[1px] border-gray-400' type="date" />
-                     </div>
-                     <div>
-                        <h3 className='text-sm text-gray-300 mb-0.5'>Assign to</h3>
-                        <input className='mb-2 text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border-[1px] border-gray-400' type="text" placeholder='employee name' />
-                    </div>
-                    <div>
-                        <h3 className='text-sm text-gray-300 mb-0.5'>Category</h3>
-                        <input className='mb-2 text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border-[1px] border-gray-400' type="text" placeholder='Design, dev , etc' />   
-                    </div>
-                </div>
-                
-                <div className='w-2/5 flex flex-col items-start'>
-                     <h3 className='text-sm text-gray-300 mb-0.5'>Description</h3>
-                     <textarea className='w-full h-44 text-sm py-2 rounded outline-none bg-transparent border-[1px] border-gray-400' name="" id="" cols="30" rows="10"></textarea>
-                     <button className='bg-emerald-500 py-3 hover:bgemrald-600 px-5 rounded text-sm mt-4 w-full'>Create Task</button>
-                </div>
-                
-                
-            </form>
-        </div>
+    <form
+      onSubmit={submitHandler}
+      className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6"
+    >
+      
+      <input
+        type="text"
+        placeholder="Task Title"
+        className="p-3 rounded bg-gray-800 text-white outline-none"
+        value={taskTitle}
+        onChange={(e) => setTitle(e.target.value)}
+        required
+      />
+
+     
+      <input
+        type="date"
+        className="p-3 rounded bg-gray-800 text-white outline-none"
+        value={taskDate}
+        onChange={(e) => setDate(e.target.value)}
+        required
+      />
+
+     
+      <select
+        className="p-3 rounded bg-gray-800 text-white outline-none"
+        value={assignTo}
+        onChange={(e) => setAssign(e.target.value)}
+        required
+      >
+        <option value="">Assign to Employee</option>
+        {userData.employees.map(emp => (
+          <option key={emp.email} value={emp.firstName}>
+            {emp.firstName}
+          </option>
+        ))}
+      </select>
+
+     
+      <input
+        type="text"
+        placeholder="Category"
+        className="p-3 rounded bg-gray-800 text-white outline-none"
+        value={category}
+        onChange={(e) => setCategory(e.target.value)}
+        required
+      />
+
+     
+      <textarea
+        placeholder="Task Description"
+        className="p-3 rounded bg-gray-800 text-white outline-none md:col-span-2"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        rows="4"
+        required
+      />
+
+   
+      <button className="bg-emerald-600 hover:bg-emerald-700 transition text-white p-3 rounded md:col-span-2">
+        Create Task
+      </button>
+    </form>
   )
 }
 

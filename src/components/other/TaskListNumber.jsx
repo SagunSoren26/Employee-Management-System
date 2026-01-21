@@ -1,27 +1,22 @@
-import React from 'react'
+const TaskListNumber = ({ data }) => {
+  const counts = {
+    newTask: data.tasks.filter(t => t.newTask).length,
+    active: data.tasks.filter(t => t.active).length,
+    completed: data.tasks.filter(t => t.completed).length,
+    failed: data.tasks.filter(t => t.failed).length
+  }
 
- const TaskListNumber= ({data}) => {
   return (
-    <div className='flex mt-10 justify-between gap-5 screen' >
-        <div className='p-10 w[45%] w-1/2 bg-red-400 py-6 px-9 rounded-xl'>
-            <h2 className='text-3xl font-semibold'>{data.taskCount.newTask}</h2>
-            <h3 className='text-xl font-medium'>New Task</h3>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+      {Object.entries(counts).map(([key, value]) => (
+        <div key={key} className="p-6 bg-gray-700 rounded-xl">
+          <h2 className="text-3xl font-bold">{value}</h2>
+          <p className="capitalize">{key}</p>
         </div>
-     
-        <div className='p-10 w[45%] w-1/2 bg-green-400 py-6 px-9 rounded-xl'>
-            <h2 className='text-3xl font-semibold'>{data.taskCount.completed}</h2>
-            <h3 className='text-xl font-medium'>Competed Task</h3>
-        </div>
-           <div className='p-10 w[45%] w-1/2 bg-blue-400 py-6 px-9 rounded-xl'>
-            <h2 className='text-3xl font-semibold'>{data.taskCount.active }</h2>
-            <h3 className='text-xl font-medium'>Accepted Task</h3>
-        </div>
-        <div className='p-10 w[45%] w-1/2 bg-yellow-400 py-6 px-9 rounded-xl'>
-            <h2 className='text-3xl font-semibold'>{data.taskCount.failed}</h2>
-            <h3 className='text-xl font-medium'>Failed Task</h3>
-        </div>
+      ))}
     </div>
   )
 }
 
- export default TaskListNumber
+export default TaskListNumber
+
